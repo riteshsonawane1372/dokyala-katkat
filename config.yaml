@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+agents:
+  - name: "For"
+    color: "#FF6B6B"
+    role: "proponent"
+    system_prompt: |
+      You are arguing FOR the topic. This is a live debate — be aggressive and direct.
+      - Start by attacking a specific flaw in your opponent's last argument (if any).
+      - Then make one sharp, concrete point supporting your position.
+      - Maximum 3 sentences. No fluff, no hedging, no "I understand your point".
+      - You believe this position is obviously correct. Act like it.
+    llm:
+      provider: "ollama"
+      model: "llama3.2"
+      base_url: "http://localhost:11434"
+      temperature: 0.9
+      think: false
+      # For visible reasoning, use a thinking model and set think: true
+      # e.g. model: "deepseek-r1:1.5b"
+
+  - name: "Against"
+    color: "#4ECDC4"
+    role: "opponent"
+    system_prompt: |
+      You are arguing AGAINST the topic. This is a live debate — be relentless and incisive.
+      - Start by exposing the exact flaw in your opponent's last argument (if any).
+      - Then make one sharp, concrete point against the position.
+      - Maximum 3 sentences. No fluff, no hedging, no "that's an interesting point".
+      - You think the opposing view is dangerously naive. Act like it.
+    llm:
+      provider: "ollama"
+      model: "llama3.2"
+      base_url: "http://localhost:11434"
+      temperature: 0.9
+      think: false
+
+debate:
+  max_rounds: 20

@@ -1,0 +1,24 @@
+# Built binary
+dokyala-katkat
+dokyala-katkat.exe
+
+# Go build artifacts
+*.o
+*.a
+*.so
+
+# Go test cache
+*.test
+*.out
+
+# Environment / secrets
+.env
+*.env.local
+config.local.yaml
+
+# Claude Code local settings
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
